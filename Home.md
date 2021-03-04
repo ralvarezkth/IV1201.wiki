@@ -308,3 +308,86 @@ This class includes the fields of the corresponding person entity.itment applica
 ***
 ## Util
 
+<a name="ValidatorUtil"></a>
+
+## ValidatorUtil
+This utility class is used to validate and sanitize input before use.
+
+**Kind**: global class
+
+* [ValidatorUtil](#ValidatorUtil)
+    * [.validateUserId(id)](#ValidatorUtil+validateUserId) ⇒ <code>Object</code> \| <code>integer</code>
+    * [.validateUserLogin(username, password)](#ValidatorUtil+validateUserLogin) ⇒ <code>Object</code> \| <code>string</code>
+    * [.validateNewUser(user)](#ValidatorUtil+validateNewUser) ⇒ <code>Object</code> \| <code>UserDTO</code>
+
+<a name="ValidatorUtil+validateUserId"></a>
+
+### validatorUtil.validateUserId(id) ⇒ <code>Object</code> \| <code>integer</code>
+Validates the provided id, checking for null or non integer values.
+
+**Kind**: instance method of [<code>ValidatorUtil</code>](#ValidatorUtil)
+**Returns**: <code>Object</code> \| <code>integer</code> - Returns an object containing the validation errors as Object.                          the validated id.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | The user's provided id. |
+
+<a name="ValidatorUtil+validateUserLogin"></a>
+
+### validatorUtil.validateUserLogin(username, password) ⇒ <code>Object</code> \| <code>string</code>
+The username is also sanitized. and password, checking if they are empty.
+
+**Kind**: instance method of [<code>ValidatorUtil</code>](#ValidatorUtil)
+**Returns**: <code>Object</code> \| <code>string</code> - Returns an object containing the validation errors as Object.e                         the validated and sanitized username.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| username | <code>string</code> | The user's provided username. |
+| password | <code>string</code> | The user's provided password. |
+
+<a name="ValidatorUtil+validateNewUser"></a>
+
+### validatorUtil.validateNewUser(user) ⇒ <code>Object</code> \| <code>UserDTO</code>
+Validates and sanitizes the values in the provided UserDTO instance.
+
+**Kind**: instance method of [<code>ValidatorUtil</code>](#ValidatorUtil)
+**Returns**: <code>Object</code> \| <code>UserDTO</code> - Returns an object containing the validation errors as Object.                          the validated and sanitized UserDTO instance.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user | <code>UserDTO</code> | The UserDTO instance to be validated and sanitized. |
+
+<a name="Logger"></a>
+
+## Logger
+**Kind**: global class
+
+* [Logger](#Logger)
+    * [new Logger()](#new_Logger_new)
+    * [.log(event)](#Logger+log) ⇒ <code>LogEntry</code>
+
+<a name="new_Logger_new"></a>
+
+### new Logger()
+if they are non-existent.e model entities and the required database tables ls
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="Logger+log"></a>
+
+### logger.log(event) ⇒ <code>LogEntry</code>
+The parameter is truncated to 2000 chars.
+
+**Kind**: instance method of [<code>Logger</code>](#Logger)
+**Returns**: <code>LogEntry</code> - createdLogEntry The stored log entry.
+**Throws**:
+
+- Throws an exception if unable to store the log entry
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>string</code> | The event to be logged. |
+
