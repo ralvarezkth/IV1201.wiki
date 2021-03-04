@@ -46,7 +46,7 @@ This page details the architecture and related information for further developme
 
 ***
 ## Controllers
-
+***
 <a name="UserController"></a>
 
 ## UserController
@@ -110,6 +110,7 @@ Retrieves a user of type applicant by matching the parameter id.
 
 ***
 ## Integration
+***
 <a name="UserDAO"></a>
 
 ## UserDAO
@@ -178,6 +179,7 @@ The parameter is validated and sanitized before use.abase by the user id.
 | id | <code>integer</code> | The user id to find in the database. |
 ***
 ## Model entities and DTOs
+***
 <a name="LogEntry"></a>
 
 ## LogEntry
@@ -307,6 +309,7 @@ This class includes the fields of the corresponding person entity.itment applica
 
 ***
 ## Util
+***
 
 <a name="ValidatorUtil"></a>
 
