@@ -11,8 +11,8 @@ This page details the architecture and related information for further developme
 * [API Reference](#API-reference)
 
 # Architecture
-The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. It is written in NodeJS using the Express framework. 
-This project also includes a simple ReactJS web client which is not covered in this wiki. 
+The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. It is written in Node.js using the Express framework. 
+This project also includes a simple React.js web client which is not covered in this wiki. 
 
 This section gives a brief overview of each application layer. Read the [API Reference](#api-reference) or the [endpoints](#endpoints) section for more information.
 ### View
@@ -78,12 +78,71 @@ This results in routers operating on their respective root directories, e.g. Log
 router.get('/', function(req, res) {...}
 router.post('/', function(req, res) {...}
 ```
+Some example usage of the request and response objects (req, res).
+
+Returning a user and token to the client
+```
+res.json({user, token});
+``` 
+Extracting query parameters from the request
+```
+const username = req.query.username;
+const password = req.query.password;
+```
 For further information on Express, read their [API Reference](https://expressjs.com/en/4x/api.html)
 
 ## Sequelize with PostgreSQL
 
 This section gives an overview of the database and ORM framework used for the application.
 
+[Sequelize](https://sequelize.org/v4/) is a promise-based ORM for Node.js with solid transaction support. This application uses PostgreSQL which can be paired effectively with Sequelize. Using model entities representing database tables there is no need for any SQL in the code. 
+
+Integration layer classes establish a connection by creating a new Sequelize instance in the constructor. The code below shows how a connection is made to a local database using mostly default configurations. By defining that table names are frozen we make sure that table names are not automatically changed to their plural forms. 
+```
+this.database = new Sequelize('dbtest', 'postgres', 'admin', {
+    host: 'localhost',
+    port: '5432',
+    dialect: 'postgres',
+    define: {
+        freezeTableName: true
+    }
+});
+```
+The model entities are initialized using the .init method on each model
+```
+static createModel(sequelize) {
+    Person.init({
+        id: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            unique: true,
+            autoIncrement: true,
+            primaryKey: true
+        },
+        firstName: {
+            field: 'first_name',
+            type: DataTypes.STRING,
+            allowNull: false
+        },
+        lastName: {
+            field: 'last_name',
+            ...
+``` 
+The actual database tables are created automatically if non existent
+```
+this.database.sync();
+```
+[Managed transactions](https://sequelize.org/v4/manual/tutorial/transactions.html) are used to simplify the code, having commits and rollbacks managed automatically. Rollbacks can however be forced by throwing an error within the transaction. 
+```
+return await this.database.transaction(async (t) => {
+    const createdPerson = await Person.create(newPerson, {transaction: t});
+    const newApplicant = new ApplicantDTO(createdPerson.id, email, ssn);
+    // throw Error to force rollback
+    const createdApplicant = await Applicant.create(newApplicant, {include: Person, transaction: t});
+
+    return ...
+```
+For further information on Sequelize, read their [API Reference](https://sequelize.org/v4/identifiers.html)
 
 ## Logs
 
