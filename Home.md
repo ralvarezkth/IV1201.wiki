@@ -1,10 +1,9 @@
 # Recruitment Application Wiki
 This page details the architecture and related information for further development of the application.
-
 * [Architecture](#Architecture)
   * [Use cases](#use-cases)
-  * [Frameworks](#Frameworks)
-  * [Database and ORM](#Database-and-ORM)
+  * [Express](#express)
+  * [PostgreSQL/Sequelize](##postgresqlsequelize)
   * [Logs](#Logs)
   * [Hosting](#Hosting)
   * [Naming conventions](#Naming-conventions)
@@ -53,11 +52,10 @@ The login use case has the user sending their username and password as query par
 
 <img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Login%20UC.jpeg?raw=true" width="800">
 
-## Frameworks
+## Express
 
-This section details the frameworks used and other relevant information regarding their use.
+This section gives a brief overview of how Express is used
 
-### Express
 app.js in the root directory initializes the Express app
 ```
 const express = require('express');
@@ -77,8 +75,7 @@ router.post('/', function(req, res) {...}
 ```
 For further information on Express, read their [API Reference](https://expressjs.com/en/4x/api.html)
 
-
-## Database and ORM
+## PostgreSQL/Sequelize
 
 ## Logs
 
