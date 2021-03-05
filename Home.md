@@ -26,10 +26,10 @@ The Controller layer is separated into multiple controllers, each handling a spe
 The Model layer holds all entities and data transfer objects (DTOs). The entities are mapped to database tables using the Sequelize framework.
 ### Integration
 
-The Integration layer handles all calls to the database using the entities in the Model. The database used is further described [here](#database-and-orm)
+The Integration layer handles all calls to the database using the entities in the Model. The database used is further described [here](#sequelize-with-postgresql)
 ### Util
 
-The tools in this layer handles either input validation and sanitization or logging. [Logs](#logs) are stored in a [separate database](#database-and-orm) and mostly consist of truncated error stack traces. 
+The tools in this layer handles either input validation and sanitization or logging. [Logs](#logs) are stored in a [separate database](#sequelize-with-postgresql) and mostly consist of truncated error stack traces. 
 
 The image below shows the application structure and connections.
 
@@ -81,6 +81,9 @@ router.post('/', function(req, res) {...}
 For further information on Express, read their [API Reference](https://expressjs.com/en/4x/api.html)
 
 ## Sequelize with PostgreSQL
+
+This section gives an overview of the database and ORM framework used for the application.
+
 
 ## Logs
 
