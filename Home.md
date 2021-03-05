@@ -2,6 +2,7 @@
 This page details the architecture and related information for further development of the application.
 
 * [Architecture](#Architecture)
+  * [Use cases](#use-cases)
   * [Frameworks](#Frameworks)
   * [Database and ORM](#Database-and-ORM)
   * [Logs](#Logs)
@@ -12,7 +13,10 @@ This page details the architecture and related information for further developme
 
 ***
 # Architecture
-The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. This project includes a simple React web client but the core of the application is the server, and thus only the server will be detailed in this wiki. This section gives an overview of each layer. Read the [API Reference](#api-reference) or the [endpoints](#endpoints) section for more information about each class.
+The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. It is written in NodeJS using the Express framework. 
+This project also includes a simple ReactJS web client which is not covered in this wiki. 
+
+This section gives a brief overview of each application layer. Read the [API Reference](#api-reference) or the [endpoints](#endpoints) section for more information.
 ### View
 
 The View is the entry point for the server. Using the Express framework, the view layer is split into separate routes, each handling their own [endpoints](#endpoints). 
@@ -49,9 +53,31 @@ The login use case has the user sending their username and password as query par
 
 <img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Login%20UC.jpeg?raw=true" width="800">
 
-
-
 ## Frameworks
+
+This section details the frameworks used and other relevant information regarding their use.
+
+### Express
+app.js in the root directory initializes the Express app
+```
+const express = require('express');
+const app = express();
+```
+Each router handles a specific endpoint, also any middleware used is specified here, e.g.
+```
+app.use('/', IndexRouter);
+app.use('/register', RegisterRouter);
+app.use('/login', LoginRouter);
+app.use('/apply', verifyToken, authApplicant, ApplyRouter);
+```
+This results in routers operating on their respective root directories, e.g. LoginRouter
+```
+router.get('/', function(req, res) {...}
+router.post('/', function(req, res) {...}
+```
+For further information on Express, read their [API Reference](https://expressjs.com/en/4x/api.html)
+
+
 ## Database and ORM
 
 ## Logs
