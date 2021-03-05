@@ -1,16 +1,15 @@
 # Recruitment Application Wiki
 This page details the architecture and related information for further development of the application.
 * [Architecture](#Architecture)
+  * [Naming conventions](#Naming-conventions)
   * [Use cases](#use-cases)
+  * [Endpoints](#Endpoints)
   * [Express](#express)
-  * [PostgreSQL/Sequelize](##postgresqlsequelize)
+  * [Sequelize with PostgreSQL](##sequelize-with-postgresql)
   * [Logs](#Logs)
   * [Hosting](#Hosting)
-  * [Naming conventions](#Naming-conventions)
-* [Endpoints](#Endpoints)
 * [API Reference](#API-reference)
 
-***
 # Architecture
 The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. It is written in NodeJS using the Express framework. 
 This project also includes a simple ReactJS web client which is not covered in this wiki. 
@@ -35,6 +34,12 @@ The tools in this layer handles either input validation and sanitization or logg
 The image below shows the application structure and connections.
 
 <img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Folder%20Structure.jpeg?raw=true" width="800">
+
+***
+## Naming conventions
+
+***
+## Endpoints
 
 ***
 ## Use Cases
@@ -75,16 +80,13 @@ router.post('/', function(req, res) {...}
 ```
 For further information on Express, read their [API Reference](https://expressjs.com/en/4x/api.html)
 
-## PostgreSQL/Sequelize
+## Sequelize with PostgreSQL
 
 ## Logs
 
 ## Hosting
 
-## Naming conventions
 
-***
-# Endpoints
 
 ***
 # API Reference
