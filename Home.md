@@ -158,7 +158,7 @@ Repeated failed login attempts are logged.he parameters are validated and saniti
 **Returns**: <code>Person</code> - The found person.
 **Throws**:
 
-        password is incorrect.rieve Person or if the provided
+- Throws an exception if unable to retrieve Person or if the provided password is incorrect.
 
 
 | Param | Type | Description |
