@@ -1,4 +1,4 @@
-## Documentation
+# Recruitment Application Wiki
 This page details the architecture and related information for further development of the application.
 
 * [Architecture](#Architecture)
@@ -11,23 +11,60 @@ This page details the architecture and related information for further developme
 * [API Reference](#API-reference)
 
 ***
-## Architecture
+# Architecture
+The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. This project includes a simple React web client but the core of the application is the server, and thus only the server will be detailed in this wiki. This section gives an overview of each layer. Read the [API Reference](#api-reference) or the [endpoints](#endpoints) section for more information about each class.
+### View
 
-### Frameworks
+The View is the entry point for the server. Using the Express framework, the view layer is split into separate routes, each handling their own [endpoints](#endpoints). 
+### Controller
 
-### Database and ORM
+The Controller layer is separated into multiple controllers, each handling a specific set of operations, handling all calls to the other layers. The current implementation includes controllers handling users, applications and content. 
+### Model
 
-### Logs
+The Model layer holds all entities and data transfer objects (DTOs). The entities are mapped to database tables using the Sequelize framework.
+### Integration
 
-### Hosting
+The Integration layer handles all calls to the database using the entities in the Model. The database used is further described [here](#database-and-orm)
+### Util
 
-### Naming conventions
+The tools in this layer handles either input validation and sanitization or logging. [Logs](#logs) are stored in a [separate database](#database-and-orm) and mostly consist of truncated error stack traces. 
+
+The image below shows the application structure and connections.
+
+<img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Folder%20Structure.jpeg?raw=true" width="800">
 
 ***
-## Endpoints
+## Use Cases
+
+This section details the fully implemented use cases. The remaining use cases can be implemented using the same patterns.
+### Register user
+
+In this use case we have a user creating an account for an applicant user type. The client sends a POST request to the /register endpoint and the request is handled and routed by RegisterRouter. A UserDTO is created with the provided user data and sent to the userController which routes the call to UserDAO. The user is stored in the database using the Model entities Person and Applicant, each holding part of the user data. Any errors thrown are logged in the log database using the logger in the Util layer. 
+
+<img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Register%20UC.jpeg?raw=true" width="800">
+
+### Login
+
+The login use case has the user sending their username and password as query parameters in a GET request to the /login endpoint. The request is handled by the loginRouter which calls UserDAO through userController. UserDAO retrieves the user by username and compare its password with the provided password. A match results in the return of the user entity corresponding to the provided username. The loginRouter uses that user's id to sign a JSON web token and then returns the token along with the user entity. 
+
+<img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Login%20UC.jpeg?raw=true" width="800">
+
+
+
+## Frameworks
+## Database and ORM
+
+## Logs
+
+## Hosting
+
+## Naming conventions
 
 ***
-## API Reference
+# Endpoints
+
+***
+# API Reference
 * [Controllers](#controllers)
   * [UserController](#UserController)
 * [Integration](#integration)
