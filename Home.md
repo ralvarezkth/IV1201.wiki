@@ -61,6 +61,7 @@ This page details the architecture and related information for further developme
 <a name="new_UserController_new"></a>
 
 ### new UserController()
+Creates a new instance of this class and attaches a new UserDAO instance.
 Upon creation the UserDAO instance will attempt to connect to the database.
 
 **Throws**:
@@ -127,7 +128,11 @@ This class handles all user-specific communication with the database.
 <a name="new_UserDAO_new"></a>
 
 ### new UserDAO()
-if they are non-existent.e model entities and the required database tables ls
+Creates a new instance of this class and initializes the database connection
+using the environment variable DATABASE_URL, or using the default credentials 
+for a local database.
+Initialization creates the model entities and the required database tables 
+if they are non-existent.
 
 **Throws**:
 
@@ -136,13 +141,13 @@ if they are non-existent.e model entities and the required database tables ls
 <a name="UserDAO+setUser"></a>
 
 ### userDAO.setUser(user) ⇒ <code>UserDTO</code>
-Stores a new user (applicant) in the database.
+Stores a new applicant user type in the database.
 
 **Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
 **Returns**: <code>UserDTO</code> - createdUser The created user
 **Throws**:
 
-- Throws an exeption if unable to set the specified user.
+- Throws an exception if unable to set the specified user.
 
 
 | Param | Type | Description |
@@ -152,7 +157,10 @@ Stores a new user (applicant) in the database.
 <a name="UserDAO+getUser"></a>
 
 ### userDAO.getUser(username, password) ⇒ <code>Person</code>
-Repeated failed login attempts are logged.he parameters are validated and sanitized
+Retrieves a user as a Person entity from the database by username and compares 
+its password with the provided password. The parameters are validated and sanitized
+before use. 
+Repeated failed login attempts are logged.
 
 **Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
 **Returns**: <code>Person</code> - The found person.
@@ -169,7 +177,8 @@ Repeated failed login attempts are logged.he parameters are validated and saniti
 <a name="UserDAO+getApplicant"></a>
 
 ### userDAO.getApplicant(id) ⇒ <code>Applicant</code>
-The parameter is validated and sanitized before use.abase by the user id.
+Retrieves a user as an Applicant entity from the database by the user id.
+The parameter is validated and sanitized before use.
 
 **Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
 **Returns**: <code>Applicant</code> - The applicant with the matching id or null if not found.
@@ -189,6 +198,8 @@ A LogEntry entity representing a log entry in the log.
 <a name="LogEntry.createModel"></a>
 
 ### LogEntry.createModel(sequelize) ⇒ [<code>LogEntry</code>](#LogEntry)
+Initializes the model.
+
 **Kind**: static method of [<code>LogEntry</code>](#LogEntry)
 **Returns**: [<code>LogEntry</code>](#LogEntry) - A sequelize model describing the LogEntry entity.
 
@@ -210,9 +221,9 @@ A DTO representing a log entry in the log.
 | --- | --- | --- |
 | id | <code>integer</code> | The id of the log entry. This field is auto-generated and need not be provided. |
 | event | <code>string</code> | The event to be logged. |
-| createdAt | <code>string</code> | The time when the log entry was created.                            This field is auto-generated and need not be provided. |
-| updatedAt | <code>string</code> | The time when the log entry was last updated.                           This field is auto-generated and need not be provided. |
-| deletedAt | <code>string</code> | The time when the log entry was deleted.                           This field is auto-generated and need not be provided. |
+| createdAt | <code>string</code> | The time when the log entry was created. This field is auto-generated and need not be provided. |
+| updatedAt | <code>string</code> | The time when the log entry was last updated. This field is auto-generated and need not be provided. |
+| deletedAt | <code>string</code> | The time when the log entry was deleted. This field is auto-generated and need not be provided. |
 
 <a name="Person"></a>
 
@@ -223,6 +234,8 @@ A Person entity representing a user of the recruitment application.
 <a name="Person.createModel"></a>
 
 ### Person.createModel(sequelize) ⇒ [<code>Person</code>](#Person)
+Initializes the model.
+
 **Kind**: static method of [<code>Person</code>](#Person)
 **Returns**: [<code>Person</code>](#Person) - A sequelize model describing the Person entity.
 
@@ -248,9 +261,9 @@ A DTO representing a user of the recruitment application.
 | username | <code>string</code> | The username of the person. |
 | password | <code>string</code> | The password of the person. |
 | failedLoginAttempts | <code>integer</code> | The number of failed login attempts. This field is used internally and should not be provided. |
-| createdAt | <code>string</code> | The time when the person was created.                            This field is auto-generated and need not be provided. |
-| updatedAt | <code>string</code> | The time when the person was last updated.                           This field is auto-generated and need not be provided. |
-| deletedAt | <code>string</code> | The time when the person was deleted.                           This field is auto-generated and need not be provided. |
+| createdAt | <code>string</code> | The time when the person was created. This field is auto-generated and need not be provided. |
+| updatedAt | <code>string</code> | The time when the person was last updated. This field is auto-generated and need not be provided. |
+| deletedAt | <code>string</code> | The time when the person was deleted. This field is auto-generated and need not be provided. |
 
 <a name="Applicant"></a>
 
@@ -261,6 +274,8 @@ An Applicant entity representing an applicant user type of the recruitment appli
 <a name="Applicant.createModel"></a>
 
 ### Applicant.createModel(sequelize) ⇒ [<code>Applicant</code>](#Applicant)
+Initializes the model.
+
 **Kind**: static method of [<code>Applicant</code>](#Applicant)
 **Returns**: [<code>Applicant</code>](#Applicant) - A sequelize model describing the Applicant entity.
 
@@ -283,9 +298,9 @@ A DTO representing an applicant user type of the recruitment application.
 | id | <code>integer</code> | The id of the applicant. This field is auto-generated and need not be provided. |
 | email | <code>string</code> | The email address of the applicant. |
 | ssn | <code>string</code> | The social security number of the applicant. |
-| createdAt | <code>string</code> | The time when the applicant was created.                            This field is auto-generated and need not be provided. |
-| updatedAt | <code>string</code> | The time when the applicant was last updated.                           This field is auto-generated and need not be provided. |
-| deletedAt | <code>string</code> | The time when the applicant was deleted.                           This field is auto-generated and need not be provided. |
+| createdAt | <code>string</code> | The time when the applicant was created. This field is auto-generated and need not be provided. |
+| updatedAt | <code>string</code> | The time when the applicant was last updated. This field is auto-generated and need not be provided. |
+| deletedAt | <code>string</code> | The time when the applicant was deleted. This field is auto-generated and need not be provided. |
 
 <a name="UserDTO"></a>
 
@@ -338,10 +353,12 @@ Validates the provided id, checking for null or non integer values.
 <a name="ValidatorUtil+validateUserLogin"></a>
 
 ### validatorUtil.validateUserLogin(username, password) ⇒ <code>Object</code> \| <code>string</code>
-The username is also sanitized. and password, checking if they are empty.
+Validates the provided username and password, checking if they are empty.
+The username is also sanitized.
 
 **Kind**: instance method of [<code>ValidatorUtil</code>](#ValidatorUtil)
-**Returns**: <code>Object</code> \| <code>string</code> - Returns an object containing the validation errors as Object.e                         the validated and sanitized username.
+**Returns**: <code>Object</code> \| <code>string</code> - Returns an object containing the validation errors as Object.error or
+the validated and sanitized username.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -354,7 +371,8 @@ The username is also sanitized. and password, checking if they are empty.
 Validates and sanitizes the values in the provided UserDTO instance.
 
 **Kind**: instance method of [<code>ValidatorUtil</code>](#ValidatorUtil)
-**Returns**: <code>Object</code> \| <code>UserDTO</code> - Returns an object containing the validation errors as Object.                          the validated and sanitized UserDTO instance.
+**Returns**: <code>Object</code> \| <code>UserDTO</code> - Returns an object containing the validation errors as Object.error or 
+the validated and sanitized UserDTO instance.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -372,7 +390,11 @@ Validates and sanitizes the values in the provided UserDTO instance.
 <a name="new_Logger_new"></a>
 
 ### new Logger()
-if they are non-existent.e model entities and the required database tables ls
+Creates a new instance of this class and initializes the database connection
+using the environment variable DATABASE_URL, or using the default credentials 
+for a local database.
+Initialization creates the model entities and the required database tables 
+if they are non-existent.
 
 **Throws**:
 
@@ -381,6 +403,7 @@ if they are non-existent.e model entities and the required database tables ls
 <a name="Logger+log"></a>
 
 ### logger.log(event) ⇒ <code>LogEntry</code>
+Stores a log entry in the log.
 The parameter is truncated to 2000 chars.
 
 **Kind**: instance method of [<code>Logger</code>](#Logger)
