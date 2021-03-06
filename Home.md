@@ -38,6 +38,24 @@ The image below shows the application structure and connections.
 ***
 ## Naming conventions
 
+This section describes the naming conventions used on files and directories as well as in code.
+
+For the most part camelCase naming is used for everything with few exceptions. Names are short but descriptive, preferably consisting of 1-3 words in singular form. 
+```
+app.js
+controller/userController.js
+firstName
+failedLoginAttempts
+```
+Words that consist of abbreviations such as DTO (Data Transfer Object) or DAO (Data Access Object) are written in uppercase combined with camelCase
+```
+personDTO
+userDAO
+``` 
+Names should convey the purpose or function of the entity  
+
+The only exceptions to this rule are class names and module names, which use PascalCase naming (or UpperCamelCase) and database table names which use snake_case
+  
 ***
 ## Endpoints
 
