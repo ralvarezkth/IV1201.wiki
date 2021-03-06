@@ -80,6 +80,8 @@ The login use case has the user sending their username and password as query par
 
 <img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Login%20UC.jpeg?raw=true" width="800">
 
+Remaining use cases that have not been fully modeled include: Apply for a position, List applications and Show application.
+
 ## Express
 
 This section gives a brief overview of how Express is used
