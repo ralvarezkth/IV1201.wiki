@@ -140,6 +140,10 @@ return await this.database.transaction(async (t) => {
 ```
 For further information on Sequelize, read their [API Reference](https://sequelize.org/v4/identifiers.html)
 
+The database design can be viewed in the image below
+
+<img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Recruit%20DB%201.jpeg?raw=true" width="800">
+
 ## Logs
 Logging is handled by the utility class logger.js which logs events into a separate database, much is the same way as for the application database.
 The code below shows how a connection is made to a local database using mostly default configurations. 
@@ -197,23 +201,76 @@ Read their [API Reference](https://devcenter.heroku.com/articles/platform-api-re
 ***
 # API Reference
 * [Controllers](#controllers)
-  * [UserController](#UserController)
-* [Integration](#integration)
-  * [UserDAO](#userdao)
+  * [ContentController](#contentcontroller)
+  * [UserController](#usercontroller)
 * [Model entities and DTOs](#model-entities-and-dtos)
+  * [Applicant](#applicant)
+  * [ApplicantDTO](#applicantdto)
+  * [Content](#content)
+  * [ContentDTO](#contentdto)
+  * [ContentFragment](#contentfragment)
+  * [Fragment](#fragment)  
   * [LogEntry](#logentry)
   * [LogEntryDTO](#logentrydto)
   * [Person](#person)
   * [PersonDTO](#persondto)
-  * [Applicant](#applicant)
-  * [ApplicantDTO](#applicantdto)
   * [UserDTO](#userdto)
+* [Integration](#integration)
+  * [ContentDAO](#contentdao)
+  * [UserDAO](#userdao)
 * [Util](#util)
-  * [ValidatorUtil](#validatorutil)
   * [Logger](#logger)
+  * [ValidatorUtil](#validatorutil)
 
 ***
 ## Controllers
+
+<a name="ContentController"></a>
+
+## ContentController
+**Kind**: global class
+
+* [ContentController](#ContentController)
+    * [new ContentController()](#new_ContentController_new)
+    * [.getLanguages()](#ContentController+getLanguages) ⇒ <code>languages</code>
+    * [.getContent(id)](#ContentController+getContent) ⇒ <code>ContentDTO</code>
+
+<a name="new_ContentController_new"></a>
+
+### new ContentController()
+Creates a new instance of this class and attaches a new ContentDAO instance.
+Upon creation the ContentDAO instance will attempt to connect to the database.
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="ContentController+getLanguages"></a>
+
+### contentController.getLanguages() ⇒ <code>languages</code>
+Gets list of available languages (content).
+
+**Kind**: instance method of [<code>ContentController</code>](#ContentController)
+**Returns**: <code>languages</code> - languages The list of available languages.
+**Throws**:
+
+- Throws an exception if unable to fetch a list of available languages from database.
+
+<a name="ContentController+getContent"></a>
+
+### contentController.getContent(id) ⇒ <code>ContentDTO</code>
+Gets dynamic content for the client side view (content).
+
+**Kind**: instance method of [<code>ContentController</code>](#ContentController)
+**Returns**: <code>ContentDTO</code> - content The actual content of the active language.
+**Throws**:
+
+- Throws an exception if unable to fetch linguistic content from database.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | The id of the active language. |
 
 <a name="UserController"></a>
 
@@ -276,86 +333,113 @@ Retrieves a user of type applicant by matching the parameter id.
 | Param | Type | Description |
 | --- | --- | --- |
 | id | <code>integer</code> | The applicant person id to be searched for in the database. |
-
 ***
-## Integration
 
-<a name="UserDAO"></a>
+## Model entities and DTOs
 
-## UserDAO
-This class handles all user-specific communication with the database.
+<a name="Applicant"></a>
+
+## Applicant
+An Applicant entity representing an applicant user type of the recruitment application.
 
 **Kind**: global class
+<a name="Applicant.createModel"></a>
 
-* [UserDAO](#UserDAO)
-    * [new UserDAO()](#new_UserDAO_new)
-    * [.setUser(user)](#UserDAO+setUser) ⇒ <code>UserDTO</code>
-    * [.getUser(username, password)](#UserDAO+getUser) ⇒ <code>Person</code>
-    * [.getApplicant(id)](#UserDAO+getApplicant) ⇒ <code>Applicant</code>
+### Applicant.createModel(sequelize) ⇒ [<code>Applicant</code>](#Applicant)
+Initializes the model.
 
-<a name="new_UserDAO_new"></a>
+**Kind**: static method of [<code>Applicant</code>](#Applicant)
+**Returns**: [<code>Applicant</code>](#Applicant) - A sequelize model describing the Applicant entity.
 
-### new UserDAO()
-Creates a new instance of this class and initializes the database connection
-using the environment variable DATABASE_URL, or using the default credentials 
-for a local database.
-Initialization creates the model entities and the required database tables 
-if they are non-existent.
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | A sequelize connection instance object. |
 
-**Throws**:
+<a name="ApplicantDTO"></a>
 
-- Throws an exception if unable to connect to the database.
+## ApplicantDTO
+A DTO representing an applicant user type of the recruitment application.
 
-<a name="UserDAO+setUser"></a>
+**Kind**: global class
+<a name="new_ApplicantDTO_new"></a>
 
-### userDAO.setUser(user) ⇒ <code>UserDTO</code>
-Stores a new applicant user type in the database.
+### new ApplicantDTO(id, email, ssn, createdAt, updatedAt, deletedAt)
 
-**Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
-**Returns**: <code>UserDTO</code> - createdUser The created user
-**Throws**:
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | The id of the applicant. This field is auto-generated and need not be provided. |
+| email | <code>string</code> | The email address of the applicant. |
+| ssn | <code>string</code> | The social security number of the applicant. |
+| createdAt | <code>string</code> | The time when the applicant was created. This field is auto-generated and need not be provided. |
+| updatedAt | <code>string</code> | The time when the applicant was last updated. This field is auto-generated and need not be provided. |
+| deletedAt | <code>string</code> | The time when the applicant was deleted. This field is auto-generated and need not be provided. |
 
-- Throws an exception if unable to set the specified user.
+<a name="Content"></a>
+
+## Content
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Content.createModel"></a>
+
+### Content.createModel(sequelize) ⇒ [<code>Content</code>](#Content)
+**Kind**: static method of [<code>Content</code>](#Content)
+**Returns**: [<code>Content</code>](#Content) - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
+<a name="ContentDTO"></a>
+
+## ContentDTO
+Linguistic (content) to populate the client side view of the application.
+
+**Kind**: global class
+<a name="new_ContentDTO_new"></a>
+
+### new ContentDTO(id, menuHome, menuLogin, menuRegister, menuApply)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | The id of the language. This field is auto-generated and need not be provided. |
+| menuHome | <code>string</code> | The content of the home link. |
+| menuLogin | <code>string</code> | The content of the login link. |
+| menuRegister | <code>string</code> | The content of the registration link. |
+| menuApply | <code>string</code> | The content of the apply link. |
+
+<a name="ContentFragment"></a>
+
+## ContentFragment
+The many-to-many mapping between the languages and the actual content.
+
+**Kind**: global class
+<a name="ContentFragment.createModel"></a>
+
+### ContentFragment.createModel(sequelize) ⇒ [<code>ContentFragment</code>](#ContentFragment)
+**Kind**: static method of [<code>ContentFragment</code>](#ContentFragment)
+**Returns**: [<code>ContentFragment</code>](#ContentFragment) - A sequelize model describing the ContentFragment entity.
 
 
 | Param | Type | Description |
 | --- | --- | --- |
-| user | <code>UserDTO</code> | The user to be created |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
 
-<a name="UserDAO+getUser"></a>
+<a name="Fragment"></a>
 
-### userDAO.getUser(username, password) ⇒ <code>Person</code>
-Retrieves a user as a Person entity from the database by username and compares 
-its password with the provided password. The parameters are validated and sanitized
-before use. 
-Repeated failed login attempts are logged.
+## Fragment
+The many-to-many mapping between the languages and the actual content.
 
-**Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
-**Returns**: <code>Person</code> - The found person.
-**Throws**:
+**Kind**: global class
+<a name="Fragment.createModel"></a>
 
-- Throws an exception if unable to retrieve Person or if the provided password is incorrect.
-
+### Fragment.createModel(sequelize) ⇒ [<code>Fragment</code>](#Fragment)
+**Kind**: static method of [<code>Fragment</code>](#Fragment)
+**Returns**: [<code>Fragment</code>](#Fragment) - A sequelize model describing the Fragment entity.
 
 | Param | Type | Description |
 | --- | --- | --- |
-| username | <code>string</code> | The username to find in the database. |
-| password | <code>string</code> | The password to compare with |
-
-<a name="UserDAO+getApplicant"></a>
-
-### userDAO.getApplicant(id) ⇒ <code>Applicant</code>
-Retrieves a user as an Applicant entity from the database by the user id.
-The parameter is validated and sanitized before use.
-
-**Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
-**Returns**: <code>Applicant</code> - The applicant with the matching id or null if not found.
-
-| Param | Type | Description |
-| --- | --- | --- |
-| id | <code>integer</code> | The user id to find in the database. |
-***
-## Model entities and DTOs
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
 
 <a name="LogEntry"></a>
 
@@ -433,42 +517,7 @@ A DTO representing a user of the recruitment application.
 | updatedAt | <code>string</code> | The time when the person was last updated. This field is auto-generated and need not be provided. |
 | deletedAt | <code>string</code> | The time when the person was deleted. This field is auto-generated and need not be provided. |
 
-<a name="Applicant"></a>
 
-## Applicant
-An Applicant entity representing an applicant user type of the recruitment application.
-
-**Kind**: global class
-<a name="Applicant.createModel"></a>
-
-### Applicant.createModel(sequelize) ⇒ [<code>Applicant</code>](#Applicant)
-Initializes the model.
-
-**Kind**: static method of [<code>Applicant</code>](#Applicant)
-**Returns**: [<code>Applicant</code>](#Applicant) - A sequelize model describing the Applicant entity.
-
-| Param | Type | Description |
-| --- | --- | --- |
-| sequelize | <code>Sequelize</code> | A sequelize connection instance object. |
-
-<a name="ApplicantDTO"></a>
-
-## ApplicantDTO
-A DTO representing an applicant user type of the recruitment application.
-
-**Kind**: global class
-<a name="new_ApplicantDTO_new"></a>
-
-### new ApplicantDTO(id, email, ssn, createdAt, updatedAt, deletedAt)
-
-| Param | Type | Description |
-| --- | --- | --- |
-| id | <code>integer</code> | The id of the applicant. This field is auto-generated and need not be provided. |
-| email | <code>string</code> | The email address of the applicant. |
-| ssn | <code>string</code> | The social security number of the applicant. |
-| createdAt | <code>string</code> | The time when the applicant was created. This field is auto-generated and need not be provided. |
-| updatedAt | <code>string</code> | The time when the applicant was last updated. This field is auto-generated and need not be provided. |
-| deletedAt | <code>string</code> | The time when the applicant was deleted. This field is auto-generated and need not be provided. |
 
 <a name="UserDTO"></a>
 
@@ -491,8 +540,180 @@ This class includes the fields of the corresponding person entity.itment applica
 | ssn | <code>string</code> | The social security number of the user. |
 
 ***
+
+## Integration
+
+<a name="ContentDAO"></a>
+
+## ContentDAO
+This class handles all content-specific communication with the database.
+
+**Kind**: global class
+
+* [ContentDAO](#ContentDAO)
+    * [new ContentDAO()](#new_ContentDAO_new)
+    * [.getLanguages()](#ContentDAO+getLanguages) ⇒
+    * [.getContent(id)](#ContentDAO+getContent) ⇒
+
+<a name="new_ContentDAO_new"></a>
+
+### new ContentDAO()
+Creates a new instance of this class and initializes the database connection
+using the environment variable DATABASE_URL, or using the default credentials 
+for a local database.
+Initialization creates the model entities and the required database tables 
+if they are non-existent.
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="ContentDAO+getLanguages"></a>
+
+### contentDAO.getLanguages() ⇒
+Gets the available languages from the database and returns holding the data if successful
+or throws a GetLanguagesFailedError exception otherwise.
+
+**Kind**: instance method of [<code>ContentDAO</code>](#ContentDAO)
+**Returns**: promise holding available languages.
+**Throws**:
+
+- GetLanguagesFailedError exception if database call fails.
+
+<a name="ContentDAO+getContent"></a>
+
+### contentDAO.getContent(id) ⇒
+Gets the content fragments for the specified languages and returns a promise holding the data
+if successful, or throws a GetContentFailedError exception otherwise.
+
+**Kind**: instance method of [<code>ContentDAO</code>](#ContentDAO)
+**Returns**: promise holding content fragment data.
+**Throws**:
+
+- GetContentFailedError exception if database call fails.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | id of specified language for which to return the content fragment data for. |
+
+<a name="UserDAO"></a>
+
+## UserDAO
+This class handles all user-specific communication with the database.
+
+**Kind**: global class
+
+* [UserDAO](#UserDAO)
+    * [new UserDAO()](#new_UserDAO_new)
+    * [.setUser(user)](#UserDAO+setUser) ⇒ <code>UserDTO</code>
+    * [.getUser(username, password)](#UserDAO+getUser) ⇒ <code>Person</code>
+    * [.getApplicant(id)](#UserDAO+getApplicant) ⇒ <code>Applicant</code>
+
+<a name="new_UserDAO_new"></a>
+
+### new UserDAO()
+Creates a new instance of this class and initializes the database connection
+using the environment variable DATABASE_URL, or using the default credentials 
+for a local database.
+Initialization creates the model entities and the required database tables 
+if they are non-existent.
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="UserDAO+setUser"></a>
+
+### userDAO.setUser(user) ⇒ <code>UserDTO</code>
+Stores a new applicant user type in the database.
+
+**Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
+**Returns**: <code>UserDTO</code> - createdUser The created user
+**Throws**:
+
+- Throws an exception if unable to set the specified user.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| user | <code>UserDTO</code> | The user to be created |
+
+<a name="UserDAO+getUser"></a>
+
+### userDAO.getUser(username, password) ⇒ <code>Person</code>
+Retrieves a user as a Person entity from the database by username and compares 
+its password with the provided password. The parameters are validated and sanitized
+before use. 
+Repeated failed login attempts are logged.
+
+**Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
+**Returns**: <code>Person</code> - The found person.
+**Throws**:
+
+- Throws an exception if unable to retrieve Person or if the provided password is incorrect.
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| username | <code>string</code> | The username to find in the database. |
+| password | <code>string</code> | The password to compare with |
+
+<a name="UserDAO+getApplicant"></a>
+
+### userDAO.getApplicant(id) ⇒ <code>Applicant</code>
+Retrieves a user as an Applicant entity from the database by the user id.
+The parameter is validated and sanitized before use.
+
+**Kind**: instance method of [<code>UserDAO</code>](#UserDAO)
+**Returns**: <code>Applicant</code> - The applicant with the matching id or null if not found.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | The user id to find in the database. |
+
+***
+
 ## Util
 
+<a name="Logger"></a>
+
+## Logger
+**Kind**: global class
+
+* [Logger](#Logger)
+    * [new Logger()](#new_Logger_new)
+    * [.log(event)](#Logger+log) ⇒ <code>LogEntry</code>
+
+<a name="new_Logger_new"></a>
+
+### new Logger()
+Creates a new instance of this class and initializes the database connection
+using the environment variable DATABASE_URL, or using the default credentials 
+for a local database.
+Initialization creates the model entities and the required database tables 
+if they are non-existent.
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="Logger+log"></a>
+
+### logger.log(event) ⇒ <code>LogEntry</code>
+Stores a log entry in the log.
+The parameter is truncated to 2000 chars.
+
+**Kind**: instance method of [<code>Logger</code>](#Logger)
+**Returns**: <code>LogEntry</code> - createdLogEntry The stored log entry.
+**Throws**:
+
+- Throws an exception if unable to store the log entry
+
+
+| Param | Type | Description |
+| --- | --- | --- |
+| event | <code>string</code> | The event to be logged. |
 
 <a name="ValidatorUtil"></a>
 
@@ -545,43 +766,4 @@ the validated and sanitized UserDTO instance.
 | Param | Type | Description |
 | --- | --- | --- |
 | user | <code>UserDTO</code> | The UserDTO instance to be validated and sanitized. |
-
-<a name="Logger"></a>
-
-## Logger
-**Kind**: global class
-
-* [Logger](#Logger)
-    * [new Logger()](#new_Logger_new)
-    * [.log(event)](#Logger+log) ⇒ <code>LogEntry</code>
-
-<a name="new_Logger_new"></a>
-
-### new Logger()
-Creates a new instance of this class and initializes the database connection
-using the environment variable DATABASE_URL, or using the default credentials 
-for a local database.
-Initialization creates the model entities and the required database tables 
-if they are non-existent.
-
-**Throws**:
-
-- Throws an exception if unable to connect to the database.
-
-<a name="Logger+log"></a>
-
-### logger.log(event) ⇒ <code>LogEntry</code>
-Stores a log entry in the log.
-The parameter is truncated to 2000 chars.
-
-**Kind**: instance method of [<code>Logger</code>](#Logger)
-**Returns**: <code>LogEntry</code> - createdLogEntry The stored log entry.
-**Throws**:
-
-- Throws an exception if unable to store the log entry
-
-
-| Param | Type | Description |
-| --- | --- | --- |
-| event | <code>string</code> | The event to be logged. |
 
