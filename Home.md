@@ -37,6 +37,33 @@ The image below shows the application structure and connections.
 ***
 ## Endpoints
 
+This section gives an overview of the implemented endpoints
+
+### GET /admin, PUT /admin:id
+
+These endpoints are handled by AdminRouter and are used to retrieve applications or to update the status of an existing application.
+
+### POST /apply (GET /apply)
+
+This endpoint is handled by ApplyRouter and is not fully implemented. It is supposed to be used to post application forms. 
+The router currently only accepts GET requests as a proof-of-concept for limited endpoint access without the proper JSON web token given only to users that are logged in. 
+
+### GET /content, GET /content/:id
+
+These endpoints are handled by ContentRouter and are used to retrieve content in the form of available languages or available content fragments for a specified language when providing an id.
+
+### GET /login
+
+This endpoint is handled by LoginRouter and is used for login.
+It accepts two query parameters: 'username' and 'password',
+e.g. GET /login?username=someuser&password=secret
+
+### POST /register
+
+This endpoint is handled by RegisterRouter and is used for Applicant account creation.
+The request body should contain an object called newUser with the properties
+firstName, lastName, username, password, email and ssn.
+
 ***
 ## Use Cases
 
