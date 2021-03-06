@@ -6,7 +6,7 @@ This page details the architecture and related information for further developme
   * [Express](#express)
   * [Sequelize with PostgreSQL](##sequelize-with-postgresql)
   * [Logs](#Logs)
-  * [Hosting](#Hosting)
+  * [Heroku hosting](#heroku-hosting)
 * [API Reference](#API-reference)
 
 # Architecture
@@ -192,7 +192,7 @@ A log entry is created using the logEntry model entity.
 LogEntry.create(new LogEntryDTO(...));
 ``` 
 
-## Hosting
+## Heroku hosting
 
 The application is hosted on [Heroku](https://www.heroku.com) servers with built in PostgreSQL database support in the form of addons. Both application and databases can be scaled according to the required needs using different plans. The current database plans are set to "hobby-dev" which are very limited but free and perfect for a proof-of-concept. The Heroku app repository is directly connected to the repository on GitHub. The Heroku pipeline currently has two stages in use, dev and main. Any code pushed to the dev branch is automatically copied over to the Heroku dev app. The same goes for the main branch which copies over to the Heroku main app. 
 
