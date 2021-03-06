@@ -1,7 +1,6 @@
 # Recruitment Application Wiki
 This page details the architecture and related information for further development of the application.
 * [Architecture](#Architecture)
-  * [Naming conventions](#Naming-conventions)
   * [Use cases](#use-cases)
   * [Endpoints](#Endpoints)
   * [Express](#express)
@@ -34,27 +33,6 @@ The tools in this layer handles either input validation and sanitization or logg
 The image below shows the application structure and connections.
 
 <img src="https://github.com/ralvarezkth/IV1201/blob/main/wiki/image/IV1201%20-%20Folder%20Structure.jpeg?raw=true" width="800">
-
-***
-## Naming conventions
-
-This section describes the naming conventions used on files and directories as well as in code.
-
-For the most part camelCase naming is used for everything with few exceptions. Names are short but descriptive, preferably consisting of 1-3 words in singular form. 
-```
-app.js
-controller/userController.js
-firstName
-failedLoginAttempts
-```
-Words that consist of abbreviations such as DTO (Data Transfer Object) or DAO (Data Access Object) are written in uppercase combined with camelCase
-```
-personDTO
-userDAO
-``` 
-Names should convey the purpose or function of the entity  
-
-The only exceptions to this rule are class names and module names, which use PascalCase naming (or UpperCamelCase) and database table names which use snake_case
   
 ***
 ## Endpoints
@@ -62,8 +40,8 @@ The only exceptions to this rule are class names and module names, which use Pas
 ***
 ## Use Cases
 
-This section details the fully implemented use cases. The remaining use cases can be implemented using the same patterns.
-### Register user
+This section details the fully implemented use cases. The remaining use cases can be implemented using similar patterns.
+### Create Account
 
 In this use case we have a user creating an account for an applicant user type. The client sends a POST request to the /register endpoint and the request is handled and routed by RegisterRouter. A UserDTO is created with the provided user data and sent to the userController which routes the call to UserDAO. The user is stored in the database using the Model entities Person and Applicant, each holding part of the user data. Any errors thrown are logged in the log database using the logger in the Util layer. 
 
@@ -163,10 +141,58 @@ return await this.database.transaction(async (t) => {
 For further information on Sequelize, read their [API Reference](https://sequelize.org/v4/identifiers.html)
 
 ## Logs
+Logging is handled by the utility class logger.js which logs events into a separate database, much is the same way as for the application database.
+The code below shows how a connection is made to a local database using mostly default configurations. 
+```
+this.logger = new Sequelize('recruit-log', 'postgres', 'admin', {
+    host: 'localhost',
+    port: '5432',
+    dialect: 'postgres',
+    define: {
+        freezeTableName: true
+    }
+});
+``` 
+In the current implementation, the log contains error stack traces and other useful error messages related to failed login attempts. 
+A log entry is created using the logEntry model entity.
+```
+LogEntry.create(new LogEntryDTO(...));
+``` 
 
 ## Hosting
 
+The application is hosted on [Heroku](https://www.heroku.com) servers with built in PostgreSQL database support in the form of addons. Both application and databases can be scaled according to the required needs using different plans. The current database plans are set to "hobby-dev" which are very limited but free and perfect for a proof-of-concept. The Heroku app repository is directly connected to the repository on GitHub. The Heroku pipeline currently has two stages in use, dev and main. Any code pushed to the dev branch is automatically copied over to the Heroku dev app. The same goes for the main branch which copies over to the Heroku main app. 
 
+Hosting a React.js app along with the server requires some additional configurations in package.json in the form of a script
+```
+"scripts": {
+   "heroku-postbuild": "cd client && npm install && npm run build"
+```
+The databases are connected using environment variables. Note the additional required dialect options regarding ssl:
+```
+this.database = new Sequelize(process.env.DATABASE_URL, {
+    dialect: 'postgres',
+    define: {
+        freezeTableName: true
+    },
+    dialectOptions: {
+        ssl: {
+            require: true,
+            rejectUnauthorized: false
+        }
+    }
+})
+
+```
+The logging database is connected in the same way but using a different environment variable:
+```
+process.env.HEROKU_POSTGRESQL_BRONZE_URL
+```
+All environment variables can be found by either using the website gui or the Heroku CLI:
+```
+heroku config
+```
+Read their [API Reference](https://devcenter.heroku.com/articles/platform-api-reference) to learn more. 
 
 ***
 # API Reference
