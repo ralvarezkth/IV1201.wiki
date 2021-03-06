@@ -3,14 +3,14 @@ This page details the architecture and related information for further developme
 * [Architecture](#Architecture)
   * [Use cases](#use-cases)
   * [Endpoints](#Endpoints)
-  * [Express](#express)
+  * [Express.js](#expressjs)
   * [Sequelize with PostgreSQL](##sequelize-with-postgresql)
   * [Logs](#Logs)
   * [Heroku hosting](#heroku-hosting)
 * [API Reference](#API-reference)
 
 # Architecture
-The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. It is written in Node.js using the Express framework. 
+The application is designed with the MVVM design pattern and uses RESTful APIs with client side rendering. It is written in Node.js using the Express.js framework. 
 This project also includes a simple React.js web client which is not covered in this wiki. 
 
 This section gives a brief overview of each application layer. Read the [API Reference](#api-reference) or the [endpoints](#endpoints) section for more information.
@@ -82,7 +82,7 @@ The login use case has the user sending their username and password as query par
 
 Remaining use cases that have not been fully modeled include: Apply for a position, List applications and Show application.
 
-## Express
+## Express.js
 
 This section gives a brief overview of how Express is used
 
