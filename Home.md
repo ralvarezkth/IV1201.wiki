@@ -201,21 +201,31 @@ Read their [API Reference](https://devcenter.heroku.com/articles/platform-api-re
 ***
 # API Reference
 * [Controllers](#controllers)
+  * [ApplicationController](#applicationcontroller)
   * [ContentController](#contentcontroller)
   * [UserController](#usercontroller)
 * [Model entities and DTOs](#model-entities-and-dtos)
   * [Applicant](#applicant)
   * [ApplicantDTO](#applicantdto)
+  * [Application](#application)
+  * [ApplicationCompetence](#applicationcompetence)
+  * [ApplicationDTO](#applicationdto)
+  * [Availability](#vailability)
+  * [Competence](#competence)
   * [Content](#content)
   * [ContentDTO](#contentdto)
   * [ContentFragment](#contentfragment)
+  * [Duration](#duration)
   * [Fragment](#fragment)  
   * [LogEntry](#logentry)
   * [LogEntryDTO](#logentrydto)
   * [Person](#person)
   * [PersonDTO](#persondto)
+  * [Recruiter](#recruiter)
+  * [Status](#status)
   * [UserDTO](#userdto)
 * [Integration](#integration)
+  * [ApplicationDAO](#applicationdao)
   * [ContentDAO](#contentdao)
   * [UserDAO](#userdao)
 * [Util](#util)
@@ -224,6 +234,48 @@ Read their [API Reference](https://devcenter.heroku.com/articles/platform-api-re
 
 ***
 ## Controllers
+
+<a name="ApplicationController"></a>
+
+## ApplicationController
+**Kind**: global class
+
+* [ApplicationController](#ApplicationController)
+    * [new ApplicationController()](#new_ApplicationController_new)
+    * [.getApplication()](#ApplicationController+getApplication) ⇒ <code>languages</code>
+    * [.getApplications()](#ApplicationController+getApplications) ⇒ <code>languages</code>
+
+<a name="new_ApplicationController_new"></a>
+
+### new ApplicationController()
+Creates a new instance of this class and attaches a new ContentDAO instance.
+Upon creation the ContentDAO instance will attempt to connect to the database.
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="ApplicationController+getApplication"></a>
+
+### applicationController.getApplication() ⇒ <code>languages</code>
+Gets list of available languages (content).
+
+**Kind**: instance method of [<code>ApplicationController</code>](#ApplicationController)
+**Returns**: <code>languages</code> - languages The list of available languages.
+**Throws**:
+
+- Throws an exception if unable to fetch a list of available languages from database.
+
+<a name="ApplicationController+getApplications"></a>
+
+### applicationController.getApplications() ⇒ <code>languages</code>
+Gets list of available languages (content).
+
+**Kind**: instance method of [<code>ApplicationController</code>](#ApplicationController)
+**Returns**: <code>languages</code> - languages The list of available languages.
+**Throws**:
+
+- Throws an exception if unable to fetch a list of available languages from database.
 
 <a name="ContentController"></a>
 
@@ -374,6 +426,88 @@ A DTO representing an applicant user type of the recruitment application.
 | updatedAt | <code>string</code> | The time when the applicant was last updated. This field is auto-generated and need not be provided. |
 | deletedAt | <code>string</code> | The time when the applicant was deleted. This field is auto-generated and need not be provided. |
 
+<a name="Application"></a>
+
+## Application
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Application.createModel"></a>
+
+### Application.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>Application</code>](#Application)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
+<a name="ApplicationCompetence"></a>
+
+## ApplicationCompetence
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="ApplicationCompetence.createModel"></a>
+
+### ApplicationCompetence.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>ApplicationCompetence</code>](#ApplicationCompetence)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
+<a name="ApplicationDTO"></a>
+
+## ApplicationDTO
+Linguistic (content) to populate the client side view of the application.
+
+**Kind**: global class
+<a name="new_ApplicationDTO_new"></a>
+
+### new ApplicationDTO(id, menuHome, menuLogin, menuRegister, menuApply)
+
+| Param | Type | Description |
+| --- | --- | --- |
+| id | <code>integer</code> | The id of the language. This field is auto-generated and need not be provided. |
+| menuHome | <code>string</code> | The content of the home link. |
+| menuLogin | <code>string</code> | The content of the login link. |
+| menuRegister | <code>string</code> | The content of the registration link. |
+| menuApply | <code>string</code> | The content of the apply link. |
+
+<a name="Availability"></a>
+
+## Availability
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Availability.createModel"></a>
+
+### Availability.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>Availability</code>](#Availability)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
+<a name="Competence"></a>
+
+## Competence
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Competence.createModel"></a>
+
+### Competence.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>Competence</code>](#Competence)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
 <a name="Content"></a>
 
 ## Content
@@ -420,6 +554,22 @@ The many-to-many mapping between the languages and the actual content.
 **Kind**: static method of [<code>ContentFragment</code>](#ContentFragment)
 **Returns**: [<code>ContentFragment</code>](#ContentFragment) - A sequelize model describing the ContentFragment entity.
 
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
+<a name="Duration"></a>
+
+## Duration
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Duration.createModel"></a>
+
+### Duration.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>Duration</code>](#Duration)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
 
 | Param | Type | Description |
 | --- | --- | --- |
@@ -517,7 +667,37 @@ A DTO representing a user of the recruitment application.
 | updatedAt | <code>string</code> | The time when the person was last updated. This field is auto-generated and need not be provided. |
 | deletedAt | <code>string</code> | The time when the person was deleted. This field is auto-generated and need not be provided. |
 
+<a name="Recruiter"></a>
 
+## Recruiter
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Recruiter.createModel"></a>
+
+### Recruiter.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>Recruiter</code>](#Recruiter)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
+
+<a name="Status"></a>
+
+## Status
+The various languages to dynamically populate the view.
+
+**Kind**: global class
+<a name="Status.createModel"></a>
+
+### Status.createModel(sequelize) ⇒ <code>Content</code>
+**Kind**: static method of [<code>Status</code>](#Status)
+**Returns**: <code>Content</code> - A sequelize model describing the Content entity.
+
+| Param | Type | Description |
+| --- | --- | --- |
+| sequelize | <code>Sequelize</code> | The sequelize connection instance object |
 
 <a name="UserDTO"></a>
 
@@ -542,6 +722,42 @@ This class includes the fields of the corresponding person entity.itment applica
 ***
 
 ## Integration
+
+<a name="ApplicationDAO"></a>
+
+## ApplicationDAO
+This class handles all content-specific communication with the database.
+
+**Kind**: global class
+
+* [ApplicationDAO](#ApplicationDAO)
+    * [new ApplicationDAO()](#new_ApplicationDAO_new)
+    * [.getApplications()](#ApplicationDAO+getApplications) ⇒
+
+<a name="new_ApplicationDAO_new"></a>
+
+### new ApplicationDAO()
+Creates a new instance of this class and initializes the database connection
+using the environment variable DATABASE_URL, or using the default credentials 
+for a local database.
+Initialization creates the model entities and the required database tables 
+if they are non-existent.
+
+**Throws**:
+
+- Throws an exception if unable to connect to the database.
+
+<a name="ApplicationDAO+getApplications"></a>
+
+### applicationDAO.getApplications() ⇒
+Gets the available languages from the database and returns holding the data if successful
+or throws a GetLanguagesFailedError exception otherwise.
+
+**Kind**: instance method of [<code>ApplicationDAO</code>](#ApplicationDAO)
+**Returns**: promise holding available languages.
+**Throws**:
+
+- GetLanguagesFailedError exception if database call fails.
 
 <a name="ContentDAO"></a>
 
