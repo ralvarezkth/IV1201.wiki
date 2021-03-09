@@ -94,9 +94,11 @@ const app = express();
 Each router handles a specific endpoint, also any middleware used is specified here, e.g.
 ```
 app.use('/', IndexRouter);
-app.use('/register', RegisterRouter);
-app.use('/login', LoginRouter);
+app.use('/admin', AdminRouter);
 app.use('/apply', verifyToken, authApplicant, ApplyRouter);
+app.use('/content', ContentRouter);
+app.use('/login', LoginRouter);
+app.use('/register', RegisterRouter);
 ```
 This results in routers operating on their respective root directories, e.g. LoginRouter
 ```
