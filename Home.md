@@ -4,7 +4,7 @@ This page details the architecture and related information for further developme
   * [Use cases](#use-cases)
   * [Endpoints](#Endpoints)
   * [Express.js](#expressjs)
-  * [Sequelize with PostgreSQL](##sequelize-with-postgresql)
+  * [Sequelize with PostgreSQL](#sequelize-with-postgresql)
   * [Logs](#Logs)
   * [Heroku hosting](#heroku-hosting)
 * [API Reference](#API-reference)
